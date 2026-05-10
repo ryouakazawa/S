@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For You ❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Courier New', monospace;
+    }
+
+    body {
+      overflow: hidden;
+      background: black;
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ffd700;
+      font-size: 28px;
+      user-select: none;
+      cursor: pointer;
+      animation: fall linear forwards;
+      text-shadow: 0 0 10px #ffd700;
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(-10vh);
+      }
+      to {
+        transform: translateY(110vh);
+      }
+    }
+
+    .letter-container {
+      position: fixed;
+      inset: 0;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0,0,0,0.9);
+      z-index: 1000;
+    }
+
+    .letter {
+      width: 90%;
+      max-width: 700px;
+      background: #fff8dc;
+      color: black;
+      padding: 40px;
+      border-radius: 12px;
+      transform: scaleY(0);
+      transform-origin: top;
+      animation: unfold 1.5s forwards;
+      box-shadow: 0 0 30px rgba(255,255,255,0.3);
+    }
+
+    @keyframes unfold {
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    #typewriter {
+      white-space: pre-wrap;
+      overflow: hidden;
+      border-right: 3px solid black;
+      min-height: 300px;
+      line-height: 1.8;
+      font-size: 18px;
+    }
+
+    .tap-text {
+      position: absolute;
+      top: 20px;
+      width: 100%;
+      text-align: center;
+      color: #ffd700;
+      font-size: 24px;
+      letter-spacing: 2px;
+      z-index: 5;
+      text-shadow: 0 0 10px #ffd700;
+    }
+
+    .glow {
+      animation: glowPulse 1s infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from {
+        opacity: 0.6;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="tap-text glow">
+    <b>S is for SIGNIFICANT | Catch my falling heart ❤️ </b>
+  </div>
+
+  <div class="letter-container" id="letterContainer">
+    <div class="letter">
+      <div id="typewriter"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================
+    // CUSTOMIZE THESE
+    // =========================
+
+    const youtubeLink = "https://www.youtube.com/watch?v=2tHes1FQfwU&list=RD2tHes1FQfwU&start_radio=1";
+
+    const letterText = `My baby,
+
+I just wanna let you know how significant it was to me when we first met. It's funny how awkward it was lmao. We said I love yous online but in person you were probably like that since di mo man ako trip physically haha. I can honestly say that it was the first time I got  the feeling of being starstruck. 
+
+I mean, I know you're beautiful based on the pictures but I didn't expect that you'd be that beautiful. You have the whole package. Pretty, smart, sexy as hell, witty, funny and very understanding. 
+
+There’s something special about you that words can barely capture.
+
+You make even ordinary days feel unforgettable.
+
+I hope you always remember how deeply loved you are.
+
+Not just for your beauty, but for your heart, your mind, your laugh, and the way you make life feel lighter.
+
+No matter where life takes us, I’ll always choose you.
+
+Forever yours - Mac❤️`;
+
+    // =========================
+    // HEART RAIN
+    // =========================
+
+    let opened = false;
+
+    function createHeart() {
+      if (opened) return;
+
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+      heart.style.fontSize = (20 + Math.random() * 30) + "px";
+
+      document.body.appendChild(heart);
+
+      heart.addEventListener("click", () => {
+        if (opened) return;
+
+        opened = true;
+        document.querySelectorAll(".heart").forEach(h => h.remove());
+
+        openLetter();
+      });
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 300);
+
+    // =========================
+    // LETTER ANIMATION
+    // =========================
+
+    function openLetter() {
+      const container = document.getElementById("letterContainer");
+      container.style.display = "flex";
+
+      setTimeout(() => {
+        typeWriter(letterText, 0);
+      }, 1600);
+    }
+
+    function typeWriter(text, index) {
+      const typewriter = document.getElementById("typewriter");
+
+      if (index < text.length) {
+        typewriter.innerHTML += text.charAt(index);
+
+        let speed = 35;
+
+        if (text.charAt(index) === ".") speed = 250;
+        if (text.charAt(index) === ",") speed = 120;
+        if (text.charAt(index) === "\n") speed = 300;
+
+        setTimeout(() => {
+          typeWriter(text, index + 1);
+        }, speed);
+
+      } else {
+
+        // Open YouTube after typing finishes
+        setTimeout(() => {
+          window.open(youtubeLink, "_blank");
+        }, 1500);
+      }
+    }
+  </script>
+
+</body>
+</html>
